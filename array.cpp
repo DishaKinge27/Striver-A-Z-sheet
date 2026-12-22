@@ -68,3 +68,44 @@ using namespace std;
         }
         nums[nums.size()-1]= first;
     }
+//rotate left by k steps
+//basic approach    
+    void rotateArray(vector<int>& nums, int k){
+        int n = nums.size();
+        vector <int> arr(k);
+        k = k % n;
+        for(int i = 0; i< k ;i++){
+            arr[i]=nums[i];
+        }
+        for(int i=k; i<n;i++){
+            nums[i-k]= nums[i];
+        }
+        for(int i=0; i<k; i++){
+            nums[n-k+i]=arr[i];
+        }
+    }
+//optimal approach
+class Solution{    
+private:
+    void reverseRange(vector <int>& arr, int left,int right){
+            while (left<right){
+                swap(arr[left],arr[right]);
+                left++;
+                right--;
+            }
+        }
+public:
+    void rotateArray(vector<int>& nums, int k){
+        int n = nums.size();
+        k = k % n;
+        if(n<=1){
+            return;
+        }
+        if(k==0){
+            return;
+        }
+        reverseRange(nums,0,k-1);
+        reverseRange(nums,k,n-1);
+        reverseRange(nums,0,n-1);
+    }
+};
